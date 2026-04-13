@@ -1,3 +1,5 @@
+import "./instrument.js"
+import * as Sentry from "@sentry/node"
 import express from 'express';
 import { connectDB } from './config/db.config.js';
 import { errorMiddleware } from './middlewares/error.middleware.js';
@@ -26,6 +28,8 @@ const startServer = async () => {
     app.use('/api/v1/post', postRouter);
     app.use('/api/v1/like', likeRouter);
     app.use('/api/v1/comment', commentRouter);
+
+    Sentry.setupExpressErrorHandler(app);
 
     app.use(errorMiddleware);
 
